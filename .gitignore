@@ -31,8 +31,9 @@ Thumbs.db
 logs/
 *.log
 
-# Images (keep committed avatars; exclude source large files if needed)
+# Images (keep committed avatars; exclude local/unused image sources)
 #assets/*.psd
+/images/
 
 # Ignore local OS files
 desktop.ini

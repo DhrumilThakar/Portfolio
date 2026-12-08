@@ -1,710 +1,227 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dhrumil Thakar – Android Developer & Cloud Engineer</title>
-    <meta name="description" content="Portfolio of Dhrumil Thakar, Android App Developer and Cloud Engineer specializing in Kotlin, AWS, GCP, and system design.">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dhrumil Thakar | Freelance .NET Backend Developer</title>
+  <meta name="description" content="Freelance .NET backend development, REST APIs, PostgreSQL and software maintenance by Dhrumil Thakar, a backend developer in Ahmedabad, India.">
+  <meta name="theme-color" content="#f8f8f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dhrumil Thakar | Freelance .NET Backend Developer">
+  <meta property="og:description" content="APIs, PostgreSQL and fixes for existing software. Available for scoped freelance projects.">
+  <meta property="og:url" content="https://dhrumilthakar.github.io/Portfolio/">
+  <meta property="og:image" content="https://dhrumilthakar.github.io/Portfolio/assets/avatar-800.jpg">
+  <meta property="og:image:alt" content="Portrait of Dhrumil Thakar">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://dhrumilthakar.github.io/Portfolio/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235133a1'/%3E%3Ctext x='32' y='42' font-family='sans-serif' font-weight='bold' font-size='26' fill='white' text-anchor='middle'%3EDT%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>
+    try {
+      if (localStorage.getItem("portfolio-theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch {}
+  </script>
+  <script src="js/main.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Dhrumil Thakar",
+      "jobTitle": "Backend Developer",
+      "url": "https://dhrumilthakar.github.io/Portfolio/",
+      "image": "https://dhrumilthakar.github.io/Portfolio/assets/avatar-800.jpg",
+      "sameAs": ["https://github.com/DhrumilThakar", "https://www.linkedin.com/in/dhrumilthakar/"],
+      "knowsAbout": ["C#", ".NET", "Java", "PostgreSQL", "REST APIs", "Kotlin", "Android"]
+    }
+  </script>
 </head>
-<body class="dark-theme">
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="navbar-container">
-            <!-- Logo -->
-            <div class="navbar-logo">
-                <img src="assets/avatar-400.jpg" alt="Dhrumil" class="navbar-logo-img">
-                <span class="logo-text">Dhrumil Thakar</span>
-            </div>
-
-            <!-- Navigation Links -->
-            <ul class="nav-menu">
-                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
-                <li class="nav-item"><a href="#stack" class="nav-link">Tech Stack</a></li>
-                <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
-                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
-                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-
-            <!-- Theme Toggle -->
-            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                <span class="theme-icon">🌙</span>
-            </button>
-        </div>
-    </nav>
-
-    <main>
-        <!-- Hero Section -->
-        <section id="home" class="hero">
-            <div class="hero-container">
-                <!-- Left Content -->
-                <div class="hero-content">
-                    <div class="hero-tagline">Hi, I'm Dhrumil Thakar</div>
-                    <h1 class="hero-title">I specialize in developing robust Android apps.</h1>
-                    <p class="hero-subtitle">
-                        I am currently learning AWS and cloud fundamentals to build applications that are secure, scalable, and ready for real-world deployment.
-                    </p>
-
-                    <!-- CTA Buttons -->
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary">View Projects</a>
-                        <a href="assets/Dhrumil_Thakar_Resume.pdf" download class="btn btn-secondary">Download Resume</a>
-                    </div>
-                </div>
-
-                <!-- Right Visual -->
-                <div class="hero-visual">
-                    <div class="device-graphic">
-                        <!-- Phone -->
-                        <div class="phone">
-                            <div class="phone-screen"></div>
-                        </div>
-
-                        <!-- Connecting Lines -->
-                        <svg class="connection-lines" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet">
-                            <line x1="120" y1="100" x2="180" y2="60" stroke="var(--accent-primary)" stroke-width="2" opacity="0.6"/>
-                            <line x1="120" y1="100" x2="180" y2="140" stroke="var(--accent-secondary)" stroke-width="2" opacity="0.6"/>
-                        </svg>
-
-                        <!-- Cloud -->
-                        <div class="cloud-box">
-                            ☁️
-                        </div>
-
-                        <!-- Server -->
-                        <div class="server-box">
-                            🖥️
-                        </div>
-
-                        <!-- Floating particles -->
-                        <div class="particle particle-1"></div>
-                        <div class="particle particle-2"></div>
-                        <div class="particle particle-3"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Tech Stack Section -->
-        <section id="stack" class="tech-stack">
-            <div class="section-container">
-                <h2 class="section-title">What I Work With</h2>
-
-                <!-- Android Category -->
-                <div class="tech-grid">
-                    <div class="tech-category">
-                        <h3 class="category-title">📱 Android Development</h3>
-                        <div class="tech-items">
-                            <div class="tech-item">Kotlin</div>
-                                <div class="tech-item">Jetpack Compose</div>
-                                <div class="tech-item">Android XML</div>
-                                <div class="tech-item">Material Design</div>
-                                <div class="tech-item">Firebase Authentication</div>
-                                <div class="tech-item">Firestore</div>
-                                <div class="tech-item">Realtime Database</div>
-                                <div class="tech-item">Android Studio</div>
-                        </div>
-                    </div>
-
-                    <div class="tech-category">
-                            <h3 class="category-title">🤖 AI & Machine Learning</h3>
-                            <div class="tech-items">
-                            <div class="tech-item">Computer Vision</div>
-                            <div class="tech-item">TensorFlow / CV Models</div>
-                            <div class="tech-item">Image Processing (OpenCV)</div>
-                            <div class="tech-item">NLP (Sentence Generation)</div>
-                            <div class="tech-item">Model Integration</div>
-                            </div>
-                    </div>
-
-                    <!-- Cloud & Backend Category -->
-                    <div class="tech-category">
-                        <h3 class="category-title">☁️ Cloud (Learning)</h3>
-                        <div class="tech-items">
-                            <div class="tech-item">AWS (Learning)</div>
-                            <div class="tech-item">Firebase Cloud Services</div>
-                            <div class="tech-item">Basic GCP Knowledge</div>
-                            <div class="tech-item">REST APIs</div>
-                        </div>
-                    </div>
-
-                    <div class="tech-category">
-                        <h3 class="category-title">💻 Programming Languages</h3>
-                        <div class="tech-items">
-                            <div class="tech-item">Kotlin</div>
-                            <div class="tech-item">Python</div>
-                            <div class="tech-item">Java</div>
-                            <div class="tech-item">C++</div>
-                            <div class="tech-item">JavaScript</div>
-                            <div class="tech-item">HTML & CSS</div>
-                            <div class="tech-item">C#</div>
-                        </div>
-                    </div>
-                    <!-- Tools & Practices Category -->
-                    <div class="tech-category">
-                        <h3 class="category-title">🛠️ Tools & Practices</h3>
-                        <div class="tech-items">
-                            <div class="tech-item">Git & GitHub</div>
-                            <div class="tech-item">Linux</div>
-                            <div class="tech-item">Agile</div>
-                            <div class="tech-item">Data Structures & Algorithms</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="projects">
-            <div class="section-container">
-                <h2 class="section-title">Selected Projects</h2>
-
-                <!-- Language Filter -->
-                <div class="filter-container">
-                    <button class="filter-btn filter-btn-active" data-filter="all">All Projects</button>
-                    <button class="filter-btn" data-filter="python">Python</button>
-                    <button class="filter-btn" data-filter="kotlin">Kotlin</button>
-                    <button class="filter-btn" data-filter="java">Java</button>
-                    <button class="filter-btn" data-filter="php">PHP</button>
-                    <button class="filter-btn" data-filter="javascript">JavaScript</button>
-                </div>
-
-                <!-- Project Grid -->
-                <div class="projects-grid">
-                    <!-- Project 1: Threat Detection -->
-                    <div class="project-card" data-languages="python">
-                        <div class="project-header">
-                            <h3 class="project-title">End-to-End Encrypted Chat Application</h3>
-                            <span class="project-role">Backend & Application Developer</span>
-                        </div>
-    <p class="project-description">
-        Secure real-time chat application built with a custom Python client–server architecture 
-        and end-to-end encryption.
-    </p>
-
-    <div class="project-narrative">
-        <div class="narrative-item">
-            <strong>Challenge:</strong> Building a reliable real-time messaging system with secure 
-            communication between multiple users.
-        </div>
-        <div class="narrative-item">
-            <strong>Solution:</strong> Implemented a Python-based server handling multiple clients, 
-            end-to-end encryption for messages, and structured message routing.
-        </div>
-        <div class="narrative-item">
-            <strong>Result:</strong> Stable encrypted messaging with support for multiple users and 
-            extensible features.
-        </div>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">dt.</span><span>Dhrumil Thakar</span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Dark appearance" aria-pressed="false" hidden><span aria-hidden="true">◐</span></button>
+        <a class="button button--compact header-cta" href="#contact">Start a project</a>
+        <details class="mobile-menu" id="mobileMenu">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile">
+            <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Start a project</a>
+          </nav>
+        </details>
+      </div>
     </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="availability"><span aria-hidden="true"></span> Open for freelance projects</p>
+        <h1 id="hero-title">Freelance backend<br><em>development.</em></h1>
+        <div class="hero-actions">
+          <a class="button" href="#contact">Tell me about your project</a>
+          <a class="editorial-link" href="#work">See selected work</a>
+        </div>
+      </div>
+      <aside class="intro" aria-label="About Dhrumil">
+        <div class="byline">
+          <img src="assets/avatar-400.jpg" width="72" height="72" alt="">
+          <div><strong>Dhrumil Thakar</strong><span>Ahmedabad, India · Remote</span></div>
+        </div>
+        <p>I help small teams build .NET APIs, improve PostgreSQL queries, and fix issues in software they already rely on.</p>
+        <ul class="intro-stack" aria-label="Primary technologies">
+          <li>C# / .NET</li><li>REST APIs</li><li>PostgreSQL</li>
+        </ul>
+      </aside>
+    </section>
 
-    <div class="project-tags">
-        <span class="tag">Python</span>
-        <span class="tag">Socket Programming</span>
-        <span class="tag">Encryption</span>
+    <section class="work-section section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="work-title">Selected work</h2>
+          <a class="editorial-link" href="https://github.com/DhrumilThakar">Browse GitHub</a>
+        </div>
+        <article class="feature" id="experience">
+          <div class="feature-copy">
+            <p class="case-type">Production experience</p>
+            <h3>Healthcare software at Meditab</h3>
+            <p>I support four live healthcare products as a .NET Developer Intern, working on backend features, PostgreSQL queries, production issues, and releases.</p>
+            <dl class="case-details">
+              <div><dt>My contribution</dt><dd>Implemented C# application logic in existing products and wrote SQL queries for production data workflows.</dd></div>
+              <div><dt>Products supported</dt><dd>WEBIMIS, IMSOnWeb, CareCatalyst, and WEBIMIS OPS.</dd></div>
+            </dl>
+            <a href="assets/Dhrumil_Thakar_Resume.pdf" download>Download résumé</a>
+          </div>
+          <div class="architecture">
+            <p class="architecture-title">Inside the healthcare systems</p>
+            <ol class="system-flow">
+              <li><span class="system-dot" aria-hidden="true"></span><div><strong>Healthcare products</strong><span>Existing clinical workflows</span></div></li>
+              <li><span class="system-dot" aria-hidden="true"></span><div><strong>Application logic</strong><span>C# and .NET components</span></div></li>
+              <li><span class="system-dot" aria-hidden="true"></span><div><strong>Data operations</strong><span>PostgreSQL and SQL</span></div></li>
+            </ol>
+          </div>
+        </article>
+        <div class="project-grid">
+          <article class="project">
+            <p class="case-type">Personal project · .NET</p>
+            <h3>Real-time chat</h3>
+            <p>A chat application that uses SignalR to deliver messages as they’re sent. It pairs an ASP.NET MVC application with live updates for connected users.</p>
+            <ul class="tags" aria-label="Technologies"><li>ASP.NET MVC</li><li>SignalR</li></ul>
+            <a href="https://github.com/DhrumilThakar/SignalR">View real-time chat code</a>
+          </article>
+          <article class="project">
+            <p class="case-type">Personal project · Backend</p>
+            <h3>Live polling system</h3>
+            <p>Built a polling backend that handles who can create and vote in polls, prevents repeat votes, and pushes updated results to the dashboard.</p>
+            <ul class="tags" aria-label="Technologies"><li>Node.js</li><li>MongoDB</li><li>Socket.IO</li></ul>
+            <a href="https://github.com/DhrumilThakar/polling-system">View polling system code</a>
+          </article>
+          <article class="project">
+            <p class="case-type">Personal project · Backend</p>
+            <h3>Expense Tracker</h3>
+            <p>Shared spending is hard to reconcile by hand. This Django app lets signed-in users create groups, split expenses, and keep track of current balances and past expenses.</p>
+            <ul class="tags" aria-label="Technologies"><li>Django</li><li>Python</li></ul>
+            <a href="https://github.com/DhrumilThakar/Expense-Tracker">View Expense Tracker code</a>
+          </article>
+        </div>
+        <details class="more-projects">
+          <summary>More projects</summary>
+          <ul>
+            <li><a href="https://github.com/DhrumilThakar/signify">Signify</a><span>Android accessibility project for translating between signs, text, and speech.</span></li>
+            <li><a href="https://github.com/DhrumilThakar/Annveda">Annveda</a><span>Android UI designed and delivered during my internship at Kavaiya Technologies.</span></li>
+            <li><a href="https://github.com/DhrumilThakar/Messaging-using-python-">Python chat</a><span>Messaging prototype built with Python sockets.</span></li>
+            <li><strong>Smart expense intelligence</strong><span>Private Android prototype that categorizes expenses from bank SMS.</span></li>
+            <li><a href="https://github.com/DhrumilThakar/Advance-face-detection-system">Face-recognition attendance</a><span>Computer-vision attendance prototype with an admin override.</span></li>
+            <li><a href="https://github.com/DhrumilThakar/EduHub">EduHub</a><span>PHP and MySQL learning platform with courses, bookmarks, and user profiles.</span></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="services" class="section wrap" aria-labelledby="services-title">
+      <div class="section-heading">
+        <h2 id="services-title">Where I can help</h2>
+        <p>We’ll agree on the change you need, how to check it, and what your team will get at handover.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service">
+          <h3>APIs &amp; integrations</h3>
+          <p>Build or extend a .NET API, connect an external service, or give your web or mobile app the endpoints it needs.</p>
+          <a class="service-link" href="#contact" data-project="Backend / API development">Discuss an API</a>
+        </article>
+        <article class="service">
+          <h3>PostgreSQL &amp; data</h3>
+          <p>Track down slow queries, review indexes, and plan schema changes for reporting or new application features.</p>
+          <a class="service-link" href="#contact" data-project="Database design or query tuning">Discuss a database task</a>
+        </article>
+        <article class="service">
+          <h3>Fixes &amp; maintenance</h3>
+          <p>Reproduce a bug, trace it through the existing code, and ship a focused fix with handover notes for your team.</p>
+          <a class="service-link" href="#contact" data-project="Bug fixing / maintenance">Discuss a fix</a>
+        </article>
+      </div>
+      <p class="secondary-service">Need a Kotlin Android app or help connecting one to an API? <a href="#contact" data-project="Android app development">Tell me about the app</a>.</p>
+    </section>
+
+    <section class="section wrap about" id="about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">How I work</h2>
+        <p class="about-copy">I’m a Computer Engineering student at CHARUSAT and a .NET Developer Intern at Meditab Software. Before Meditab, I built and shipped the Android UI for Annveda at Kavaiya Technologies.</p>
+        <div class="text-links"><a href="assets/Dhrumil_Thakar_Resume.pdf" download>Résumé</a><a href="https://github.com/DhrumilThakar">GitHub</a><a href="https://www.linkedin.com/in/dhrumilthakar/">LinkedIn</a></div>
+      </div>
+      <dl class="process">
+        <div><dt>Agree on the scope</dt><dd>We talk through your goal, current stack, and what would count as done.</dd></div>
+        <div><dt>Build and verify</dt><dd>I implement the agreed change and share progress and anything that could affect delivery.</dd></div>
+        <div><dt>Hand the work over</dt><dd>You get the code and notes on how to run or verify the change.</dd></div>
+      </dl>
+    </section>
+
+    <section id="contact" class="contact-section section" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div class="contact-intro">
+          <p class="eyebrow">Start a project</p>
+          <h2 id="contact-title">What are you working on?</h2>
+          <p>Tell me what you’re working on, what’s getting in the way, and when you’d like it done. I’ll reply with any questions and a proposed next step.</p>
+          <a class="contact-email" href="mailto:dhruvmilthakar@gmail.com">dhruvmilthakar@gmail.com</a>
+          <button class="copy-button" type="button" id="copyEmail" data-email="dhruvmilthakar@gmail.com" hidden>Copy email</button>
+          <span id="copyStatus" class="visually-hidden" role="status"></span>
+        </div>
+        <form class="contact-form" id="contactForm" action="https://formspree.io/f/mwperjzk" method="post" aria-label="Project brief">
+          <div class="form-row">
+            <label>Your name <input name="name" type="text" autocomplete="name" required></label>
+            <label>Email <input name="email" type="email" autocomplete="email" required></label>
+          </div>
+          <label>Project type
+            <select name="projectType" id="projectType" required>
+              <option value="" disabled selected>Choose one</option>
+              <option>Backend / API development</option>
+              <option>Database design or query tuning</option>
+              <option>Bug fixing / maintenance</option>
+              <option>Android app development</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>Project details <textarea name="message" rows="4" required placeholder="A short brief, your tech stack, and any target date"></textarea></label>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="honeypot" aria-hidden="true">
+          <button class="button" type="submit">Send project inquiry</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Dhrumil Thakar</span>
+      <nav aria-label="Footer"><a href="https://github.com/DhrumilThakar">GitHub</a><a href="https://www.linkedin.com/in/dhrumilthakar/">LinkedIn</a><a href="#home">Back to top</a></nav>
     </div>
-
-    <div class="project-buttons">
-        <a href="https://github.com/DhrumilThakar/Messaging-using-python-" target="_blank" rel="noopener noreferrer" class="btn-link">GitHub</a>
-        <a href="https://github.com/DhrumilThakar/Messaging-using-python-/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="btn-link">README</a>
-    </div>
-</div>
-
-<!-- Project 2: Face Recognition Attendance -->
-<div class="project-card" data-languages="python">
-    <div class="project-header">
-        <h3 class="project-title">Face Recognition Attendance System</h3>
-        <span class="project-role">Full Stack Developer</span>
-    </div>
-    <p class="project-description">
-        Automated attendance system using real-time face recognition with multi-user support, 
-        admin dashboard, and manual override.
-    </p>
-
-    <div class="project-narrative">
-        <div class="narrative-item">
-            <strong>Challenge:</strong> Ensuring accurate face recognition in varied environments 
-            while keeping attendance management simple for admins.
-        </div>
-        <div class="narrative-item">
-            <strong>Solution:</strong> Implemented a face recognition pipeline using computer vision, 
-            integrated with a database-backed attendance module and reporting dashboard.
-        </div>
-        <div class="narrative-item">
-            <strong>Result:</strong> Streamlined attendance tracking with reduced manual errors and 
-            centralized reporting.
-        </div>
-    </div>
-
-    <div class="project-tags">
-        <span class="tag">Python</span>
-        <span class="tag">Computer Vision</span>
-        <span class="tag">OpenCV</span>
-        <span class="tag">Automation</span>
-    </div>
-
-    <div class="project-buttons">
-        <a href="https://github.com/DhrumilThakar/Advance-face-detection-system" target="_blank" rel="noopener noreferrer" class="btn-link">GitHub</a>
-        <a href="https://github.com/DhrumilThakar/Advance-face-detection-system/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="btn-link">README</a>
-    </div>
-</div>
-
-<!-- Project 3: Expense Sharing Android App -->
-<div class="project-card" data-languages="python">
-    <div class="project-header">
-        <h3 class="project-title">Expense Tracker</h3>
-        <span class="project-role">Full Stack Developer</span>
-    </div>
-    <p class="project-description">
-        Django-based expense tracker to manage and split expenses among users or groups, with auth and reporting features.
-    </p>
-
-    <div class="project-narrative">
-        <div class="narrative-item">
-            <strong>Challenge:</strong> Building a reliable system to track shared expenses with clear balances and group support.
-        </div>
-        <div class="narrative-item">
-            <strong>Solution:</strong> Implemented a Django backend with user authentication, group management, and expense reconciliation logic.
-        </div>
-        <div class="narrative-item">
-            <strong>Result:</strong> Provides accurate expense splitting, historical records, and easy reporting for groups and roommates.
-        </div>
-    </div>
-
-    <div class="project-tags">
-        <span class="tag">Python</span>
-        <span class="tag">Django</span>
-        <span class="tag">PostgreSQL</span>
-        <span class="tag">REST</span>
-    </div>
-
-    <div class="project-buttons">
-        <a href="https://github.com/DhrumilThakar/Expense-Tracker" target="_blank" rel="noopener noreferrer" class="btn-link">GitHub</a>
-        <a href="https://github.com/DhrumilThakar/Expense-Tracker/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="btn-link">README</a>
-    </div>
-</div>
-
-<!-- Project 4: Signify – Sign Language Translator -->
-<div class="project-card" data-languages="kotlin,python">
-    <div class="project-header">
-        <h3 class="project-title">Signify – Sign Language Recognition System</h3>
-        <span class="project-role">Android & ML Developer</span>
-    </div>
-    <p class="project-description">
-        System that recognizes sign language gestures using computer vision and converts them into 
-        readable text in real-time.
-    </p>
-
-    <div class="project-narrative">
-        <div class="narrative-item">
-            <strong>Challenge:</strong> Achieving reliable gesture recognition from video input and 
-            converting predicted signs into meaningful sentences.
-        </div>
-        <div class="narrative-item">
-            <strong>Solution:</strong> Developed a computer vision model for sign recognition and an NLP 
-            pipeline for sentence formation, integrated with an Android client via a streaming server.
-        </div>
-        <div class="narrative-item">
-            <strong>Result:</strong> Demonstrated an accessible communication tool for bridging the gap 
-            between sign language users and non-signers.
-        </div>
-    </div>
-
-    <div class="project-tags">
-        <span class="tag">Kotlin</span>
-        <span class="tag">Computer Vision</span>
-        <span class="tag">NLP</span>
-        <span class="tag">Python</span>
-    </div>
-
-    <div class="project-buttons">
-        <a href="https://github.com/DhrumilThakar/signify" target="_blank" rel="noopener noreferrer" class="btn-link">GitHub</a>
-        <a href="https://github.com/DhrumilThakar/signify/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="btn-link">README</a>
-    </div>
-</div>
-
-<!-- Project 5: Typing Speed Tester -->
-<div class="project-card" data-languages="java">
-    <div class="project-header">
-        <h3 class="project-title">Typing Speed Tester</h3>
-        <span class="project-role">Java Developer</span>
-    </div>
-    <p class="project-description">
-        Desktop application to measure typing speed and accuracy with real-time feedback and detailed 
-        performance statistics.
-    </p>
-
-    <div class="project-narrative">
-        <div class="narrative-item">
-            <strong>Challenge:</strong> Designing a distraction-free interface with accurate WPM and 
-            accuracy calculation.
-        </div>
-        <div class="narrative-item">
-            <strong>Solution:</strong> Built using Java Swing with real-time timers, dynamic text display, 
-            and performance tracking.
-        </div>
-        <div class="narrative-item">
-            <strong>Result:</strong> Helps users practice and improve typing skills through instant 
-            feedback and progress insights.
-        </div>
-    </div>
-
-    <div class="project-tags">
-        <span class="tag">Java</span>
-        <span class="tag">Swing</span>
-        <span class="tag">Desktop App</span>
-    </div>
-
-    <div class="project-buttons">
-        <a href="https://github.com/DhrumilThakar/typing-test" target="_blank" rel="noopener noreferrer" class="btn-link">GitHub</a>
-        <a href="https://github.com/DhrumilThakar/typing-test/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="btn-link">README</a>
-    </div>
-</div>
-    
-    <!-- New Project: EduHub -->
-    <div class="project-card" data-languages="php">
-        <div class="project-header">
-            <h3 class="project-title">EduHub</h3>
-            <span class="project-role">Full Stack Web</span>
-        </div>
-        <p class="project-description">
-            A PHP-based online platform connecting students and teachers with course browsing, bookmarks, and profiles.
-        </p>
-
-        <div class="project-narrative">
-            <div class="narrative-item">
-                <strong>Challenge:</strong> Creating a simple, searchable education portal that supports content, user profiles, and course interactions.
-            </div>
-            <div class="narrative-item">
-                <strong>Solution:</strong> Built a PHP-driven site with course listings, user accounts, and content pages for seamless teacher-student interactions.
-            </div>
-            <div class="narrative-item">
-                <strong>Result:</strong> A functioning prototype for course discovery and user engagement suitable for further extension.
-            </div>
-        </div>
-
-        <div class="project-tags">
-            <span class="tag">PHP</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">HTML/CSS</span>
-        </div>
-
-        <div class="project-buttons">
-            <a href="https://github.com/DhrumilThakar/EduHub" target="_blank" rel="noopener noreferrer" class="btn-link">GitHub</a>
-            <a href="https://github.com/DhrumilThakar/EduHub/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="btn-link">README</a>
-        </div>
-    </div>
-
-    <!-- New Project: Desktop-assistance -->
-    <div class="project-card" data-languages="python">
-        <div class="project-header">
-            <h3 class="project-title">Desktop Assistance</h3>
-            <span class="project-role">Python Developer</span>
-        </div>
-        <p class="project-description">
-            A desktop assistant project experimenting with voice commands, task automation, and small utilities (weather, todo, learn modules).
-        </p>
-
-        <div class="project-narrative">
-            <div class="narrative-item">
-                <strong>Challenge:</strong> Implementing reliable voice-driven automation and helper utilities on desktop platforms.
-            </div>
-            <div class="narrative-item">
-                <strong>Solution:</strong> Created a Python-based assistant with modular scripts for weather, todos, and scheduling, plus a small web UI server.
-            </div>
-            <div class="narrative-item">
-                <strong>Result:</strong> A lightweight prototype demonstrating practical voice features and automation scripts for productivity.
-            </div>
-        </div>
-
-        <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">Automation</span>
-            <span class="tag">Speech</span>
-        </div>
-
-        <div class="project-buttons">
-            <a href="https://github.com/DhrumilThakar/Desktop-assistance" target="_blank" rel="noopener noreferrer" class="btn-link">GitHub</a>
-            <a href="https://github.com/DhrumilThakar/Desktop-assistance/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="btn-link">README</a>
-        </div>
-    </div>
-
-    <!-- New Project: Auto Mail (placeholder - repo not found) -->
-    <div class="project-card" data-languages="python">
-        <div class="project-header">
-            <h3 class="project-title">Auto Mail</h3>
-            <span class="project-role">Automation Tool</span>
-        </div>
-        <p class="project-description">
-            Automated email-sending utility to schedule and dispatch templated emails (placeholder entry — repo URL not found).
-        </p>
-
-        <div class="project-narrative">
-            <div class="narrative-item">
-                <strong>Challenge:</strong> Reducing repetitive email tasks and enabling scheduled sends with templates.
-            </div>
-            <div class="narrative-item">
-                <strong>Solution:</strong> (Prototype) CLI / script-based mailer using SMTP and templating to automate outgoing messages.
-            </div>
-            <div class="narrative-item">
-                <strong>Result:</strong> Speeds up routine communications; provide repo link to replace placeholder with real project details.
-            </div>
-        </div>
-
-        <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">SMTP</span>
-            <span class="tag">Automation</span>
-        </div>
-
-        <div class="project-buttons">
-            <a href="#" class="btn-link">GitHub</a>
-            <a href="#" class="btn-link">README</a>
-        </div>
-    </div>
-
-    <!-- New Project: To-Do List Android App -->
-    <div class="project-card" data-languages="kotlin">
-        <div class="project-header">
-            <h3 class="project-title">To-Do List Android App</h3>
-            <span class="project-role">Android Developer</span>
-        </div>
-        <p class="project-description">
-            A modern Android To-Do List application built using Kotlin and XML that helps users manage their daily tasks efficiently with an intuitive interface.
-        </p>
-
-        <div class="project-narrative">
-            <div class="narrative-item">
-                <strong>Challenge:</strong> Creating a simple yet powerful task management app with a distraction-free interface.
-            </div>
-            <div class="narrative-item">
-                <strong>Solution:</strong> Built using Kotlin with XML layouts, RecyclerView for task lists, and Material UI components for a modern dark theme (Graphite Noir design).
-            </div>
-            <div class="narrative-item">
-                <strong>Result:</strong> Users can add, edit, delete, and mark tasks as completed with a smooth, responsive experience.
-            </div>
-        </div>
-
-        <div class="project-tags">
-            <span class="tag">Kotlin</span>
-            <span class="tag">Android XML</span>
-            <span class="tag">RecyclerView</span>
-            <span class="tag">Material UI</span>
-        </div>
-
-        <div class="project-buttons">
-            <a href="https://github.com/DhrumilThakar/ToDo" target="_blank" rel="noopener noreferrer" class="btn-link">GitHub</a>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-link">README</a>
-        </div>
-    </div>
-
-    <!-- New Project: AnnaVeda -->
-    <div class="project-card" data-languages="kotlin">
-        <div class="project-header">
-            <h3 class="project-title">AnnaVeda – Multithread Lifestyle Application</h3>
-            <span class="project-role">Android Developer</span>
-        </div>
-        <p class="project-description">
-            A multithreaded lifestyle Android application designed to help users maintain a balanced and productive daily routine with optimized performance.
-        </p>
-
-        <div class="project-narrative">
-            <div class="narrative-item">
-                <strong>Challenge:</strong> Handling multiple background tasks while maintaining a responsive and smooth user interface.
-            </div>
-            <div class="narrative-item">
-                <strong>Solution:</strong> Implemented a multithreaded architecture using Kotlin with concurrent processing to ensure efficient task execution without blocking the UI.
-            </div>
-            <div class="narrative-item">
-                <strong>Result:</strong> A scalable lifestyle application with optimized performance, fast task execution, and seamless user experience.
-            </div>
-        </div>
-
-        <div class="project-tags">
-            <span class="tag">Kotlin</span>
-            <span class="tag">Multithreading</span>
-            <span class="tag">Android SDK</span>
-            <span class="tag">Material UI</span>
-        </div>
-
-        <div class="project-buttons">
-            <a href="https://github.com/DhrumilThakar/Annveda" target="_blank" rel="noopener noreferrer" class="btn-link">GitHub</a>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-link">README</a>
-        </div>
-    </div>
-
-    <!-- New Project: Login & Signup Authentication App -->
-    <div class="project-card" data-languages="kotlin">
-        <div class="project-header">
-            <h3 class="project-title">Login & Signup Authentication App</h3>
-            <span class="project-role">Android & Backend Developer</span>
-        </div>
-        <p class="project-description">
-            A secure Android authentication application developed using Firebase Authentication and Kotlin with support for email/password and Google Sign-In.
-        </p>
-
-        <div class="project-narrative">
-            <div class="narrative-item">
-                <strong>Challenge:</strong> Implementing a secure and user-friendly authentication system with multiple login options.
-            </div>
-            <div class="narrative-item">
-                <strong>Solution:</strong> Integrated Firebase Authentication with Kotlin for email/password registration and Google Sign-In, with Firestore for real-time cloud-based user data storage.
-            </div>
-            <div class="narrative-item">
-                <strong>Result:</strong> Secure authentication with password reset functionality, real-time email validation, and seamless user experience across login and signup flows.
-            </div>
-        </div>
-
-        <div class="project-tags">
-            <span class="tag">Kotlin</span>
-            <span class="tag">Firebase Authentication</span>
-            <span class="tag">Google Sign-In</span>
-            <span class="tag">Firebase Firestore</span>
-        </div>
-
-        <div class="project-buttons">
-            <a href="https://github.com/DhrumilThakar/Login" target="_blank" rel="noopener noreferrer" class="btn-link">GitHub</a>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-link">README</a>
-        </div>
-    </div>
-</div>
-            </div>
-        <!-- About Section -->
-        <section id="about" class="about">
-            <div class="section-container">
-                <h2 class="section-title">About Me</h2>
-
-                <div class="about-content">
-                        <!-- Avatar -->
-                    <div class="about-avatar">
-                        <img src="assets/avatar-400.jpg" srcset="assets/avatar-400.jpg 1x, assets/avatar-800.jpg 2x" alt="Dhrumil Thakar" class="avatar-image" loading="lazy">
-                    </div>
-
-                    <!-- Text Content -->
-                    <div class="about-text">
-                        <p>
-                            I am a passionate Computer Science and Engineering student specializing in Android development, cloud technologies, and AI-powered applications, with a strong focus on building scalable, secure, and user-centric software. I have worked across impactful projects such as end-to-end encrypted chat applications, face-recognition attendance systems, sign language translation systems, and productivity-focused mobile apps.
-                        </p>
-
-                        <p>
-                            My work blends clean engineering with thoughtful design. Whether it’s developing full Android applications in Kotlin, integrating cloud services, or strengthening my backend logic through DSA, I aim for clarity, performance, and real-world impact. I enjoy solving complex problems, iterating on solutions, and creating products that feel seamless to the user.
-                        </p>
-
-                        <p>
-                            I am currently deepening my expertise in Kotlin, Android development, cloud engineering, DSA, and AI integration for mobile apps, with the long-term goal of joining a top technology company. Driven, disciplined, and improvement-oriented, I combine technical skill with strong communication and a commitment to becoming 1% better every day.
-                        </p>
-
-                        <!-- Highlight Box -->
-                        <div class="about-highlight">
-                            Focused on advancing Android development with Kotlin, improving DSA, expanding cloud skills, and building AI-enhanced mobile applications.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="contact">
-            <div class="section-container">
-                <h2 class="section-title">Contact Me</h2>
-
-                <div class="contact-content">
-                    <!-- Contact Form -->
-                    <form class="contact-form" id="contactForm">
-                        <div class="form-group">
-                            <input 
-                                type="text" 
-                                id="name" 
-                                name="name" 
-                                placeholder="Your Name" 
-                                required
-                                class="form-input"
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <input 
-                                type="email" 
-                                id="email" 
-                                name="email" 
-                                placeholder="your@email.com" 
-                                required
-                                class="form-input"
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <textarea 
-                                id="message" 
-                                name="message" 
-                                placeholder="Tell me about your project..." 
-                                rows="5"
-                                required
-                                class="form-input"
-                            ></textarea>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary">Send Message</button>
-                    </form>
-
-                    <!-- Contact Info -->
-                    <div class="contact-info">
-                        <!-- Social Links -->
-                        <div class="social-links">
-                            <h3>Connect With Me</h3>
-                            <div class="social-grid">
-                                <a href="https://github.com/DhrumilThakar" target="_blank" rel="noopener noreferrer" class="social-link">
-                                    GitHub
-                                </a>
-                                <a href="https://www.linkedin.com/in/dhrumilthakar/" target="_blank" rel="noopener noreferrer" class="social-link">
-                                    LinkedIn
-                                </a>
-                                <a href="mailto:dhruvmilthakar@gmail.com" class="social-link">
-                                    Email
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Resume Download -->
-                        <div class="resume-section">
-                            <a href="assets/Dhrumil_Thakar_Resume.pdf" download class="btn btn-secondary">Download Resume</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Success Message -->
-                <div id="formMessage" class="form-message hidden">
-                    Thanks for reaching out! I'll get back to you soon.
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <p>&copy; 2025 · Built by Dhrumil Thakar</p>
-            <p class="footer-signature">— Dhrumil</p>
-            <a href="#home" class="back-to-top">↑ Back to top</a>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-
-    <!--
-    EMAIL SETUP INSTRUCTIONS:
-    The form uses Formspree (formspree.io) for email handling.
-    Formspree Form ID: mwperjzk (already configured)
-    Emails will be sent to: dhruvmilthakar@gmail.com
-    
-    If you want to use a different email:
-    1. Go to https://formspree.io/ and sign up
-    2. Create a new form pointing to your email
-    3. Update the fetch URL in script.js with your form ID
-    
-    To deploy:
-    1. Open this folder in VS Code or Cursor.
-    2. Use a simple Live Server extension or any static server.
-    3. For production, host on GitHub Pages, Netlify, or any static host.
-    -->
+  </footer>
 </body>
 </html>
