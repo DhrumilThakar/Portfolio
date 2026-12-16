@@ -45,7 +45,7 @@ button[disabled] { cursor: wait; opacity: .75; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 [id]:is(section, figure, details) { scroll-margin-top: 20px; }
-.skip-link, .visually-hidden, .honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip-link, .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip-link:focus { z-index: 20; top: 10px; left: 10px; width: auto; height: auto; padding: 9px 13px; background: var(--surface); clip-path: none; }
 
 .portfolio { min-height: 100svh; display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); grid-template-areas: "portrait transcript"; }
@@ -65,7 +65,7 @@ button[disabled] { cursor: wait; opacity: .75; }
 .prompt { color: var(--text); font: inherit; margin-bottom: 3px; }
 .prompt span { color: var(--link); margin-right: 4px; }
 .response { position: relative; padding-left: 16px; font: inherit; margin-top: 3px; }
-.response::before { content: ""; position: absolute; top: .42em; bottom: .37em; left: 2px; border-left: 1px solid var(--line); }
+.response::before { content: ">" / ""; position: absolute; left: 0; color: var(--link); }
 h1.response { color: var(--text); }
 .transcript-list { list-style: none; margin: 0; padding: 0; }
 .typing-line { min-height: 1.55em; }
@@ -143,11 +143,11 @@ h1.response { color: var(--text); }
 .contact-form { display: grid; gap: 13px; background: var(--surface); padding: 23px; border: 1px solid var(--line); }
 .contact-form label { display: grid; align-content: start; gap: 5px; font-size: .88rem; font-weight: 700; min-width: 0; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-.contact-form :is(input:not(.honeypot), select, textarea) { width: 100%; min-width: 0; min-height: 43px; padding: 8px 10px; background: var(--page); color: var(--text); border: 1px solid var(--line); font-size: .91rem; font-weight: 400; }
+.contact-form :is(input, select, textarea) { width: 100%; min-width: 0; min-height: 43px; padding: 8px 10px; background: var(--page); color: var(--text); border: 1px solid var(--line); font-size: .91rem; font-weight: 400; }
 .contact-form :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
 .contact-form textarea { resize: vertical; }
 .contact-form .button { justify-self: start; }
 .form-status:empty { display: none; }
 .form-status { font-size: .89rem; color: var(--muted); }
-.form-status[data-state="success"] { color: var(--link); }
-.form-status[data-state="error"] { color: var(--link); }
+.draft-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.draft-actions label { width: 100%; }

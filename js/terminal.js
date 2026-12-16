@@ -22,6 +22,7 @@ function printCommand(command, response) {
   prompt.className = "prompt";
   prompt.textContent = `~$ ${command}`;
   const result = document.createElement("p");
+  result.className = "response";
   result.textContent = response.text;
   row.append(prompt, result);
 
@@ -29,7 +30,10 @@ function printCommand(command, response) {
     const link = document.createElement("a");
     link.href = response.link;
     link.textContent = response.label;
-    row.append(link);
+    const linkLine = document.createElement("p");
+    linkLine.className = "response";
+    linkLine.append(link);
+    row.append(linkLine);
   }
 
   commandOutput.append(row);
@@ -112,6 +116,27 @@ function finishTranscript() {
   typingToggle.textContent = "Replay typing";
 }
 
+function openSectionDetails(target) {
+  const details = document.getElementById(target.dataset.sectionDetails);
+  if (details) details.open = true;
+}
+
+transcript.addEventListener("click", (event) => {
+  const anchor = event.target.closest('a[href^="#"]');
+  if (!anchor || event.defaultPrevented || event.button !== 0 ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+  const target = document.getElementById(anchor.hash.slice(1));
+  if (!target) return;
+  event.preventDefault();
+  if (playing) finishTranscript();
+  openSectionDetails(target);
+  if (location.hash !== anchor.hash) window.history.pushState(null, "", anchor.hash);
+  target.scrollIntoView({ behavior: "instant", block: "start" });
+  const heading = target.querySelector('[tabindex="-1"]');
+  heading?.focus({ preventScroll: true });
+});
+
 terminalJump.hidden = false;
 terminalJump.addEventListener("click", (event) => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -183,15 +208,21 @@ document.addEventListener("keydown", (event) => {
   if (playing && event.key === "Escape") finishTranscript();
 });
 window.addEventListener("hashchange", () => {
-  if (playing) {
-    finishTranscript();
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  }
+  if (playing) finishTranscript();
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  openSectionDetails(target);
+  target.scrollIntoView({ behavior: "instant", block: "start" });
 });
 motionPreference.addEventListener("change", () => {
   typingToggle.hidden = motionPreference.matches;
   if (playing && motionPreference.matches) finishTranscript();
 });
 
-if (location.hash || motionPreference.matches) finishTranscript();
-else playTranscript();
+if (location.hash || motionPreference.matches) {
+  finishTranscript();
+  const target = document.getElementById(location.hash.slice(1));
+  if (target) openSectionDetails(target);
+} else {
+  playTranscript();
+}

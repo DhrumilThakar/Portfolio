@@ -53,32 +53,83 @@ if (navigator.clipboard?.writeText) {
 
 const form = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
-const submitButton = form.querySelector('button[type="submit"]');
+const submitInquiry = form.querySelector('[type="submit"]');
+const draftActions = document.getElementById("draftActions");
+const draftLink = document.getElementById("draftLink");
+const draftText = document.getElementById("draftText");
+const copyDraft = document.getElementById("copyDraft");
+const contactAddress = document.querySelector(".contact-email").getAttribute("href");
+
+function showInquiryDraft(fields) {
+  const project = fields.projectType;
+  const body = [
+    `Name: ${fields.name}`,
+    `Email: ${fields.email}`,
+    `Project type: ${project}`,
+    "",
+    fields.message,
+  ].join("\n");
+  const params = new URLSearchParams({
+    subject: `Portfolio inquiry — ${project}`,
+    body: body.replace(/\r?\n/g, "\r\n"),
+  });
+  draftLink.href = `${contactAddress}?${params.toString().replace(/\+/g, "%20")}`;
+  draftText.value = body;
+  draftActions.hidden = false;
+}
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (submitButton.disabled) return;
+  if (submitInquiry.disabled) return;
 
-  submitButton.disabled = true;
-  formStatus.dataset.state = "pending";
+  const fields = Object.fromEntries(new FormData(form));
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  submitInquiry.disabled = true;
+  draftActions.hidden = true;
   formStatus.textContent = "Sending your inquiry…";
 
   try {
     const response = await fetch(form.action, {
       method: "POST",
-      body: new FormData(form),
-      headers: { Accept: "application/json" },
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify(fields),
+      signal: controller.signal,
     });
-    if (!response.ok) throw new Error("Inquiry was rejected");
-    form.reset();
-    formStatus.dataset.state = "success";
-    formStatus.textContent = "Thanks, your inquiry was sent.";
+    const result = await response.json();
+    if (!response.ok || result.success !== true) throw new Error("Inquiry delivery unconfirmed");
+
+    const current = new FormData(form);
+    const unchanged = Object.entries(fields).every(([name, value]) => current.get(name) === value);
+    if (unchanged) form.reset();
+    formStatus.textContent = unchanged
+      ? "Thanks, your project inquiry was sent."
+      : "Your inquiry was sent. New edits are still in the form.";
   } catch {
-    formStatus.dataset.state = "error";
-    formStatus.textContent = "Your inquiry couldn’t be sent. Please try again or use the email address above.";
+    showInquiryDraft(fields);
+    formStatus.textContent = "I couldn’t confirm delivery. Try again or open an email draft.";
   } finally {
-    submitButton.disabled = false;
+    clearTimeout(timeout);
+    submitInquiry.disabled = false;
   }
 });
+
+form.addEventListener("input", () => {
+  draftActions.hidden = true;
+  if (!submitInquiry.disabled) formStatus.textContent = "";
+});
+
+if (navigator.clipboard?.writeText) {
+  copyDraft.hidden = false;
+  copyDraft.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(draftText.value);
+      formStatus.textContent = "Inquiry copied. Paste it into an email to Dhrumil.";
+    } catch {
+      draftText.select();
+      formStatus.textContent = "Copy the selected text and paste it into your email app.";
+    }
+  });
+}
 
 document.getElementById("year").textContent = new Date().getFullYear();

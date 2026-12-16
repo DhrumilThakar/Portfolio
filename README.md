@@ -16,12 +16,12 @@ Open http://localhost:8080. The static site has no build step.
 
 - Edit role dates, services, project links, and contact details in `index.html`.
 - Edit layouts and colors in `css/style.css` and breakpoints in `css/responsive.css`.
-- `js/main.js` manages theme persistence, the service preselection, email copying, and inquiry status. The form also supports a standard browser submission.
+- `js/main.js` manages theme persistence, service preselection, email copying, and the prefilled inquiry draft.
 - The homepage portrait uses `assets/linkedin-portrait.webp`. The canvas interaction is in `js/portrait.js`.
 - `js/terminal.js` controls the statement-by-statement intro, replay, and portfolio commands. Use **Commands** on the homepage and try `help`, `whoami`, `projects`, `experience`, or `contact`. It runs in the browser and only returns portfolio information and links.
 - `js/project-lab.js` runs the interactive examples locally. The source links open the actual project repositories.
 - Replace `assets/Dhrumil_Thakar_Resume.pdf` to update both résumé links.
-- The inquiry form posts to the existing Formspree endpoint defined in `index.html`.
+- The inquiry form submits through Web3Forms. Update the public form access key in `index.html` if the Web3Forms configuration changes. If delivery can’t be confirmed, visitors can open a prefilled email or copy the submitted brief.
 - See [CLIENT-OUTREACH.md](CLIENT-OUTREACH.md) for lead research and outreach copy.
 
 ## Deployment

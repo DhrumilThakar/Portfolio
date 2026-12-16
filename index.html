@@ -74,14 +74,14 @@
         <p class="response"><a href="assets/Dhrumil_Thakar_Resume.pdf" download>Download r&eacute;sum&eacute; <span aria-hidden="true">&darr;</span></a></p>
       </section>
 
-      <section class="entry" id="work" aria-labelledby="work-title">
-        <h2 class="prompt" id="work-title"><span aria-hidden="true">~$</span> projects</h2>
+      <section class="entry" id="work" aria-labelledby="work-title" data-section-details="projectDemos">
+        <h2 class="prompt" id="work-title" tabindex="-1"><span aria-hidden="true">~$</span> projects</h2>
         <ul class="transcript-list">
           <li class="response"><a href="https://github.com/DhrumilThakar/SignalR">SignalR chat</a> &middot; real-time messaging with ASP.NET MVC</li>
           <li class="response"><a href="https://github.com/DhrumilThakar/polling-system">Live polling</a> &middot; one vote per user and live results with Socket.IO</li>
           <li class="response"><a href="https://github.com/DhrumilThakar/Expense-Tracker">Expense Tracker</a> &middot; shared expenses and balances with Django</li>
         </ul>
-        <details class="entry-detail">
+        <details class="entry-detail" id="projectDemos">
           <summary>Open interactive demos</summary>
           <section class="lab" aria-labelledby="lab-title">
             <div class="lab-header">
@@ -155,8 +155,8 @@
         </ul>
       </section>
 
-      <section class="entry" id="contact" aria-labelledby="contact-title">
-        <h2 class="prompt" id="contact-title"><span aria-hidden="true">~$</span> contact</h2>
+      <section class="entry" id="contact" aria-labelledby="contact-title" data-section-details="inquiry">
+        <h2 class="prompt" id="contact-title" tabindex="-1"><span aria-hidden="true">~$</span> contact</h2>
         <p class="response">Tell me what you need, your stack, and your target date.</p>
         <p class="response"><a class="contact-email" href="mailto:dhruvmilthakar@gmail.com">dhruvmilthakar@gmail.com</a></p>
         <div class="contact-links">
@@ -166,8 +166,11 @@
           <span id="copyStatus" class="visually-hidden" role="status"></span>
         </div>
         <details class="entry-detail" id="inquiry">
-          <summary>Send a project brief</summary>
-          <form class="contact-form" id="contactForm" action="https://formspree.io/f/mwperjzk" method="post" aria-label="Project brief">
+          <summary>Write a project inquiry</summary>
+          <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="post" aria-label="Project brief">
+            <input type="hidden" name="access_key" value="b06d2499-524a-4eab-aa26-08c9a66ba403">
+            <input type="hidden" name="subject" value="New portfolio project inquiry">
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
             <div class="form-row">
               <label>Your name <input name="name" type="text" autocomplete="name" required placeholder="Jane Smith"></label>
               <label>Work email <input name="email" type="email" autocomplete="email" required placeholder="jane@example.com"></label>
@@ -183,9 +186,13 @@
               </select>
             </label>
             <label>Project details <textarea name="message" rows="4" required placeholder="What would you like to build or fix?"></textarea></label>
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="honeypot" aria-hidden="true">
             <button class="button" type="submit">Send project inquiry <span aria-hidden="true">↗</span></button>
             <p class="form-status" id="formStatus" role="status"></p>
+            <div class="draft-actions" id="draftActions" hidden>
+              <a id="draftLink">Open email draft</a>
+              <button class="copy-button" id="copyDraft" type="button" hidden>Copy inquiry</button>
+              <label>Inquiry text <textarea id="draftText" rows="5" readonly></textarea></label>
+            </div>
           </form>
         </details>
       </section>
@@ -200,7 +207,7 @@
       </section>
 
       <footer class="transcript-footer">
-        <nav aria-label="Portfolio shortcuts"><a href="#home">Top &uarr;</a><a href="#work">Projects</a><a href="#contact">Contact</a><a class="portrait-jump" href="#portrait">Portrait</a></nav>
+        <nav aria-label="Portfolio shortcuts"><a href="#home">Top &uarr;</a><a href="#work">Work</a><a href="#contact">Contact</a><a class="portrait-jump" href="#portrait">Portrait</a></nav>
         <span>&copy; <span id="year">2026</span> Dhrumil Thakar</span>
       </footer>
     </main>
