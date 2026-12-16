@@ -4,7 +4,7 @@ const themeToggle = document.getElementById("themeToggle");
 function syncTheme() {
   const dark = root.dataset.theme === "dark";
   themeToggle.setAttribute("aria-pressed", String(dark));
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#1a1625" : "#f8f8f5";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#111211" : "#f2f2eb";
 }
 
 syncTheme();
@@ -12,37 +12,19 @@ themeToggle.hidden = false;
 themeToggle.addEventListener("click", () => {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   try {
-    localStorage.setItem("portfolio-theme", root.dataset.theme);
+    localStorage.setItem("portfolio-terminal-theme", root.dataset.theme);
   } catch {
     // The theme still works when storage is unavailable.
   }
   syncTheme();
 });
 
-const mobileMenu = document.getElementById("mobileMenu");
-const menuSummary = mobileMenu.querySelector("summary");
-
-mobileMenu.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    mobileMenu.open = false;
-  });
-});
-
-mobileMenu.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && mobileMenu.open) {
-    mobileMenu.open = false;
-    menuSummary.focus();
-  }
-});
-
-document.addEventListener("click", (event) => {
-  if (mobileMenu.open && !mobileMenu.contains(event.target)) mobileMenu.open = false;
-});
-
+const inquiry = document.getElementById("inquiry");
 const projectType = document.getElementById("projectType");
 document.querySelectorAll("[data-project]").forEach((link) => {
   link.addEventListener("click", (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    inquiry.open = true;
     projectType.value = link.dataset.project;
   });
 });
